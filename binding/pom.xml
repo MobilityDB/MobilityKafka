@@ -65,6 +65,13 @@
     </dependencies>
 
     <build>
+        <resources>
+            <!-- The project version, read by org.mobilitydb.kafka.meos.MobilityKafkaVersion -->
+            <resource>
+                <directory>src/main/resources</directory>
+                <filtering>true</filtering>
+            </resource>
+        </resources>
         <plugins>
             <!-- Generate the org.mobilitydb.meos.MeosOps* facades from the installed JMEOS jar's
                  surface at build time (into target/, never committed), via the single generator
