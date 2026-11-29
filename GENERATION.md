@@ -41,8 +41,8 @@ The `MeosOps*` facades are emitted at build time and are **not committed**: Mave
 and `build-helper` adds it as a source root. No hand-written class sits under
 `org.mobilitydb.meos`; the hand-written part of the binding is the Kafka Streams operators of
 `org.mobilitydb.kafka.meos.wirings` (`MeosBoundedStateProcessor`, `MeosCrossStreamJoiner`,
-`MeosStatelessOps`, `MeosWindowedAggregator`, and `MeosOpsRuntime`, which re-exports the generated
-runtime's `MEOS_AVAILABLE` flag) and `org.mobilitydb.kafka.meos.MobilityKafkaVersion`.
+`MeosStatelessOps`, `MeosWindowedAggregator`), which read whether libmeos loaded from the generated
+`org.mobilitydb.meos.MeosOpsRuntime.MEOS_AVAILABLE`, and `org.mobilitydb.kafka.meos.MobilityKafkaVersion`.
 
 ## The build chain — no committed binaries
 
