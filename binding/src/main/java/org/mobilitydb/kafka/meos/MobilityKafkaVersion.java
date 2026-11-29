@@ -37,7 +37,8 @@ import java.util.Properties;
  * Each binding answers its own version under its own name, and the version of the MEOS library
  * it links under MEOS's name: GeneratedFunctions.meos_version and meos_full_version, generated
  * from the catalog. The binding has no other version routine; this class stands beside the
- * hand-written #MeosOpsRuntime of the wirings, the nearest class of its own.
+ * hand-written Kafka Streams operators of the wirings (#MeosStatelessOps), the nearest classes of
+ * its own.
  */
 public final class MobilityKafkaVersion {
 

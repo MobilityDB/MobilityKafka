@@ -43,7 +43,7 @@ import org.mobilitydb.meos.MeosOpsFreeCore;
 import org.mobilitydb.meos.MeosOpsTBox;
 import org.mobilitydb.kafka.meos.wirings.MeosBoundedStateProcessor;
 import org.mobilitydb.kafka.meos.wirings.MeosCrossStreamJoiner;
-import org.mobilitydb.kafka.meos.wirings.MeosOpsRuntime;
+import org.mobilitydb.meos.MeosOpsRuntime;
 import org.mobilitydb.kafka.meos.wirings.MeosStatelessOps;
 import org.mobilitydb.kafka.meos.wirings.MeosWindowedAggregator;
 import org.slf4j.Logger;

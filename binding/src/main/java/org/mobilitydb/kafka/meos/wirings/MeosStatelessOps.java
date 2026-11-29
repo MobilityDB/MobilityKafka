@@ -39,7 +39,7 @@ import java.io.Serializable;
  * {@link Predicate} interfaces directly. This class supplies tiny
  * helper factories that wrap a generated MeosOps method (or any
  * stateless function over a MEOS value) into the DSL-typed shape,
- * with serializability + the shared {@link MeosOpsRuntime#MEOS_AVAILABLE}
+ * with serializability + the shared {@link org.mobilitydb.meos.MeosOpsRuntime#MEOS_AVAILABLE}
  * probe baked in.
  *
  * <p>Per the v4 streaming-relevance baseline, 804 of the 2,097
