@@ -37,7 +37,7 @@ import jnr.ffi.Pointer;
  * ever-within between the vehicle's {@code tgeogpoint} instant and the query
  * geography, in metres on the WGS84 spheroid; region containment is
  * {@code eintersects_tgeo_geo} between the point's {@code tgeompoint} instant
- * and the region polygon; distances are {@code geog_distance}. This class holds
+ * and the region polygon; distances are {@code geo_distance}. This class holds
  * no spatial mathematics of its own: it constructs the MEOS inputs and delegates
  * the computation to libmeos, installing MEOS's process-global state once and
  * its thread-local caches once per stream thread.
@@ -122,18 +122,18 @@ public final class MEOSBridge {
                 tgeomInst(lon, lat), boxPolygon(xmin, ymin, xmax, ymax)) == 1;
     }
 
-    /** @return the WGS84 spheroidal distance in metres between two points, via MEOS {@code geog_distance}. */
+    /** @return the WGS84 spheroidal distance in metres between two points, via MEOS {@code geo_distance}. */
     public static double distanceMetres(double lon1, double lat1, double lon2, double lat2) {
         ensureInitializedOnThread();
-        return GeneratedFunctions.geog_distance(pointGeog(lon1, lat1), pointGeog(lon2, lat2), true);
+        return GeneratedFunctions.geo_distance(pointGeog(lon1, lat1), pointGeog(lon2, lat2), true);
     }
 
     /** @return the WGS84 spheroidal distance in metres from a point to the LineString,
-     *  via MEOS {@code geog_distance}. */
+     *  via MEOS {@code geo_distance}. */
     public static double distanceSegmentMetres(double pLon, double pLat,
                                                double s1Lon, double s1Lat, double s2Lon, double s2Lat) {
         ensureInitializedOnThread();
-        return GeneratedFunctions.geog_distance(
+        return GeneratedFunctions.geo_distance(
                 pointGeog(pLon, pLat), lineGeog(s1Lon, s1Lat, s2Lon, s2Lat), true);
     }
 
