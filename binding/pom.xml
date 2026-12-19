@@ -99,6 +99,12 @@
                                 <argument>${project.build.directory}/generated-facades</argument>
                                 <argument>--gaps</argument>
                                 <argument>${project.basedir}/../tools/facade-portable-gaps.txt</argument>
+                                <!-- The binding's name, from which codegen_jvm.py writes its version pair,
+                                     MobilityKafkaVersion, in the package of the binding's operators -->
+                                <argument>--binding</argument>
+                                <argument>MobilityKafka</argument>
+                                <argument>--binding-package</argument>
+                                <argument>org.mobilitydb.kafka.meos</argument>
                             </arguments>
                         </configuration>
                     </execution>
