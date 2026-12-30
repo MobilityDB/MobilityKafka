@@ -95,9 +95,8 @@ import java.util.Arrays;
  * <p>Run with:
  *
  * <pre>{@code
- * mvn -q exec:java \
- *     -Dexec.mainClass=org.mobilitydb.kafka.meos.wirings.demo.MeosWiringsDemoTopology \
- *     -Dmobilitykafka.meos.enabled=true
+ * mvn -pl binding test-compile exec:java -Dexec.classpathScope=test \
+ *     -Dexec.mainClass=org.mobilitydb.kafka.meos.wirings.demo.MeosWiringsDemoTopology
  * }</pre>
  */
 public final class MeosWiringsDemoTopology {
@@ -191,7 +190,7 @@ public final class MeosWiringsDemoTopology {
 
         if (!MeosOpsRuntime.MEOS_AVAILABLE) {
             LOG.warn("MEOS not available — topology built but not executed. "
-                    + "Set -Dmobilitykafka.meos.enabled=true and ensure libmeos is loadable to run.");
+                    + "Put the folder of libmeos on the loader path to run it.");
             return;
         }
 

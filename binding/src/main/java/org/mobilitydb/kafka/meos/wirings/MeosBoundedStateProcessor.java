@@ -37,8 +37,7 @@ import java.io.Serializable;
  * Kafka Streams wiring for the {@code bounded-state} streaming tier of
  * the generated {@code org.mobilitydb.meos.MeosOps*} facades.
  *
- * <p>Wraps any {@code bounded-state} MeosOps method (per the v4 baseline:
- * 797 of 2,097 emitted methods — 513 OO-classified + 284 free-fn) as a
+ * <p>Wraps any MeosOps method that folds the records of a key into a value as a
  * Kafka Streams {@link Processor} that holds per-key MEOS-handle state
  * across records via a {@link KeyValueStore}.
  *
