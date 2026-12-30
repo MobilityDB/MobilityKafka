@@ -74,12 +74,12 @@ import java.util.TreeMap;
  * processing rate, directly comparable to the MobilityFlink figures. The trailing
  * idle settling time is excluded from the wall.
  *
- * <p>Run from {@code kafka-streams-app/} with an extended libmeos on the loader
- * path and the test classpath (it carries the embedded broker):
+ * <p>Run from {@code benchmark/} with an extended libmeos on the loader path and
+ * the test classpath, which carries JMEOS and the embedded broker:
  *
  * <pre>
  *   CP=$(mvn -q dependency:build-classpath -DincludeScope=test -Dmdep.outputFile=/dev/stdout | tail -1)
- *   LD_LIBRARY_PATH=&lt;libmeos-dir&gt; java -cp target/classes:target/test-classes:jar/JMEOS.jar:$CP \
+ *   LD_LIBRARY_PATH=&lt;libmeos-dir&gt; java -cp target/classes:target/test-classes:$CP \
  *     berlinmod.EmbeddedBrokerBenchmark --csv &lt;berlinmod_instants.csv&gt; [--max N] [--only Q3-continuous]
  * </pre>
  */

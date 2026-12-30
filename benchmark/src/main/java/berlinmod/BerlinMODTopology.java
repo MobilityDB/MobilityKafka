@@ -84,8 +84,7 @@ public final class BerlinMODTopology {
     // ---------- Q3 ----------
     public static final String Q3_CONTINUOUS_OUTPUT = "berlinmod-q3-continuous";
     // Query params anchored to the canonical BerlinMOD sample's per-vehicle
-    // geometry (vehicles 1-5, 7-18 km apart); km-scale radii keep the dwithin
-    // partition identical under pure-Java Haversine and the MEOS geodetic engine.
+    // geometry (vehicles 1-5, 7-18 km apart), with radii of some kilometres.
     public static final double Q3_P_LON = 4.4322;   // near vehicle 1
     public static final double Q3_P_LAT = 50.7670;
     public static final double Q3_RADIUS_METRES = 5_000.0;
