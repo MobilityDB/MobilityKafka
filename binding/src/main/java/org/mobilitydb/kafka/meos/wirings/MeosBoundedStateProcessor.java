@@ -146,6 +146,10 @@ public final class MeosBoundedStateProcessor<KIn, VIn, KOut, VOut>
 
     @Override
     public void process(Record<KIn, VIn> record) {
+        // A record without a value is a NULL row, which a fold skips
+        if (record.value() == null) {
+            return;
+        }
         byte[] priorBytes = store.get(record.key());
         Pointer prior = (priorBytes == null) ? null : deserialize.fromBytes(priorBytes);
 

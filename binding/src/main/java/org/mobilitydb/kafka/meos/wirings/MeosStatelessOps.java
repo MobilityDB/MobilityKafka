@@ -94,7 +94,8 @@ public final class MeosStatelessOps {
      * {@link Predicate}. Use with {@link org.apache.kafka.streams.kstream.KStream#filter}.
      */
     public static <K, V> Predicate<K, V> predicate(MeosPredicate<K, V> p) {
-        return p;
+        // A null value answers null, which a filter drops
+        return (k, v) -> v != null && p.test(k, v);
     }
 
     /**
@@ -102,7 +103,7 @@ public final class MeosStatelessOps {
      * non-zero as {@code true}) into a Kafka-Streams {@link Predicate}.
      */
     public static <K, V> Predicate<K, V> intPredicate(MeosIntPredicate<K, V> p) {
-        return (k, v) -> p.test(k, v) != 0;
+        return (k, v) -> v != null && p.test(k, v) != 0;
     }
 
     /**
@@ -110,6 +111,7 @@ public final class MeosStatelessOps {
      * {@link ValueMapper}. Use with {@link org.apache.kafka.streams.kstream.KStream#mapValues}.
      */
     public static <V, R> ValueMapper<V, R> mapper(MeosMapper<V, R> m) {
-        return m;
+        // A null argument answers null
+        return v -> v == null ? null : m.apply(v);
     }
 }

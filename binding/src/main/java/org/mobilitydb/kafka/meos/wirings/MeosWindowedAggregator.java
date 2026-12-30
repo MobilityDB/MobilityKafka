@@ -108,6 +108,7 @@ public final class MeosWindowedAggregator {
      * across Kafka Streams' fault-tolerance paths.
      */
     public static <K, V, A> Aggregator<K, V, A> aggregator(MeosAggregator<K, V, A> agg) {
-        return agg;
+        // A record without a value is a NULL row, which an aggregate skips
+        return (key, value, aggregate) -> value == null ? aggregate : agg.apply(key, value, aggregate);
     }
 }

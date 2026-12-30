@@ -22,6 +22,13 @@ DSL is, and those of Flink are classes.
 Each wiring takes a lambda, so it serves every generated method of its tier
 with no registration per method.
 
+A record without a value follows the rule of MobilityDB for a NULL value, so no
+lambda receives a null value. A row is skipped: `MeosBoundedStateProcessor` keeps
+its state and forwards nothing, and `MeosWindowedAggregator` keeps the aggregate
+of the window. An argument answers null: `mapper(...)` answers null and
+`predicate(...)` and `intPredicate(...)` drop the record. A join of two streams
+skips a record without a value in Kafka Streams itself.
+
 ## Why DSL-shaped (lambda-driven) wirings rather than class-shaped
 
 Kafka Streams' DSL is lambda-first: `KStream.mapValues((k, v) -> …)`,
