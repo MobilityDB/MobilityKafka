@@ -34,8 +34,7 @@ import java.io.Serializable;
  * Kafka Streams wiring for the {@code windowed} streaming tier of the
  * generated {@code org.mobilitydb.meos.MeosOps*} facades.
  *
- * <p>The {@code windowed} tier (per the v4 baseline: 161 of 2,097
- * emitted methods) emits one MEOS-derived value per window. Canonical
+ * <p>The {@code windowed} tier emits one MEOS-derived value per window. Canonical
  * examples are {@code tpoint_length(tpoint)} (one length per
  * trajectory window) and {@code tnumber_twavg(tnumber)} (one
  * time-weighted average per window).

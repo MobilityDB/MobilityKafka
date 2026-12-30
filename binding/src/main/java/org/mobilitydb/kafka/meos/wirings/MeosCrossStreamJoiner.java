@@ -33,13 +33,12 @@ import java.io.Serializable;
  * Kafka Streams wiring for the {@code cross-stream} streaming tier of
  * the generated {@code org.mobilitydb.meos.MeosOps*} facades.
  *
- * <p>The {@code cross-stream} tier (140 of 2,097 emitted methods per
- * v4 baseline) is pairwise across two pre-keyed streams within a
+ * <p>The {@code cross-stream} tier is pairwise across two pre-keyed streams within a
  * time-bounded match window. Canonical examples are spatial
  * relations between two trajectories
  * ({@code edwithin_tgeo_tgeo}, {@code eintersects_tgeo_tgeo}) and
- * distance functions on two temporals
- * ({@code nad_tgeo_tgeo}, {@code mindistance_tgeo_tgeo}).
+ * the nearest approach distance of two temporal points
+ * ({@code nad_tgeo_tgeo}).
  *
  * <p>Kafka Streams' {@code KStream.join(otherStream, joiner,
  *     JoinWindows.of(...))} builder calls a {@link ValueJoiner} per
@@ -60,7 +59,7 @@ import java.io.Serializable;
  *     MeosCrossStreamJoiner.joiner((left, right) -> {
  *         Pointer leftT  = left.toTGeoPointer();
  *         Pointer rightT = right.toTGeoPointer();
- *         if (MeosOpsFreeGeo.edwithin_tgeo_tgeo(leftT, rightT, 100.0) != 0) {
+ *         if (MeosOpsFreeGeo.edwithin_tgeo_tgeo(leftT, rightT, 100.0, true) != 0) {
  *             return new MeetingEvent(left.id(), right.id(), System.currentTimeMillis());
  *         }
  *         return null;  // joined out

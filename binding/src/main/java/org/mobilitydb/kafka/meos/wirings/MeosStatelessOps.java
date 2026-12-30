@@ -42,18 +42,16 @@ import java.io.Serializable;
  * with serializability + the shared {@link org.mobilitydb.meos.MeosOpsRuntime#MEOS_AVAILABLE}
  * probe baked in.
  *
- * <p>Per the v4 streaming-relevance baseline, 804 of the 2,097
- * generated methods are {@code stateless} (92 OO-classified + 712
- * free-fn) — any of them can flow through these two helpers without
- * per-method registration.
+ * <p>Any generated method that answers from one record alone flows through
+ * these helpers with no registration per method.
  *
  * <p><b>Typical usage</b> — scalar-predicate filter using the generated
- * {@code MeosOpsFreeCore.overlaps_tbox_tbox} (tier = {@code stateless}):
+ * {@code MeosOpsFreeCore.overlaps_tbox_tbox}:
  *
  * <pre>{@code
  * KStream<String, TboxPair> in = ...;
  * KStream<String, TboxPair> overlapping = in.filter(
- *     MeosStatelessOps.intPredicate(
+ *     MeosStatelessOps.predicate(
  *         (key, pair) -> MeosOpsFreeCore.overlaps_tbox_tbox(pair.a, pair.b)));
  * }</pre>
  *
@@ -62,7 +60,7 @@ import java.io.Serializable;
  * <pre>{@code
  * KStream<String, String> hexOut = in.mapValues(
  *     MeosStatelessOps.mapper(
- *         tbox -> MeosOpsTBox.tbox_as_hexwkb(tbox, (byte) 4, null)));
+ *         tbox -> MeosOpsTBox.tbox_as_hexwkb(tbox, (byte) 4)));
  * }</pre>
  *
  * <p>Both helpers throw {@link UnsupportedOperationException} when
