@@ -31,52 +31,36 @@ The streaming-side parity matrix runs all nine BerlinMOD reference queries (Q1..
 | Q8 | "vehicles close to a road segment" | ✓ | ✓ | ✓ |
 | Q9 | "distance between vehicles X and Y at time T" | ✓ | ✓ | ✓ |
 
-**27 / 27 cells** = the full MobilityKafka parity-matrix row. Each cell has a dedicated `Q<N>{Continuous,Windowed,Snapshot}Processor` class in [`kafka-streams-app/src/main/java/berlinmod/`](kafka-streams-app/src/main/java/berlinmod/) and is locally verified via [`BerlinMODQ1LocalTest`](kafka-streams-app/src/main/java/berlinmod/BerlinMODQ1LocalTest.java) running on the Kafka-Streams `TopologyTestDriver` (no real broker required).
-
-## Module structure
-
-`kafka-streams-app/` is a Maven project (Java 21, Kafka Streams 3.6.0) holding:
-
-- 27 per-cell `Q<N>{Continuous,Windowed,Snapshot}Processor` classes
-- `BerlinMODTopology` — unified topology fanning input topic `berlinmod` to per-Q-form output topics
-- `BerlinMODTrip` + `BerlinMODTripSerde` — shared data class + JSON Serde (byte-shape equivalent to MobilityFlink's `BerlinMODTrip`)
-- `Haversine` + `SegmentDistance` + `PointOfInterest` — pure-Java geometry utilities used by the spatial-predicate cells
-- `BerlinMODQ1LocalTest` — TopologyTestDriver-based local end-to-end driver
+**27 / 27 cells** = the full MobilityKafka parity-matrix row. Each cell has a dedicated `Q<N>{Continuous,Windowed,Snapshot}Processor` class in [`benchmark/src/main/java/berlinmod/`](benchmark/src/main/java/berlinmod/). [`BerlinMODFullMatrixTest`](benchmark/src/test/java/berlinmod/BerlinMODFullMatrixTest.java) runs the 27 cells over a slice of the BerlinMOD corpus on the Kafka Streams `TopologyTestDriver`, which needs no broker, and checks the number of rows each one answers.
 
 The streaming snapshot form converges to the batch BerlinMOD result on the same scale-factor corpus, anchored against the cross-platform outputs in [MobilityDB-BerlinMOD](https://github.com/MobilityDB/MobilityDB-BerlinMOD).
 
-Spatial predicates today use pure-Java great-circle (`Haversine`) and planar segment-distance (`SegmentDistance`) utilities; each call site is marked `TODO(meos)` for JMEOS-bridge migration after [JMEOS#15](https://github.com/MobilityDB/JMEOS/pull/15) (the MEOS 1.4 regen) settles.
+The spatial predicates and the distances are those of MEOS, which [`MEOSBridge`](benchmark/src/main/java/berlinmod/MEOSBridge.java) calls through JMEOS: `edwithin_tgeo_geo` for a distance to a point or a road segment, `eintersects_tgeo_geo` for a region, and `geo_distance`, in metres on the WGS84 spheroid.
+
+## Module structure
+
+The Maven project (Java 21, Kafka Streams 3.6.0) has two modules:
+
+- `binding` generates the `MeosOps*` facades from the MEOS catalog and holds the [wirings](binding/src/main/java/org/mobilitydb/kafka/meos/wirings/README.md), the operators of Kafka Streams that call them.
+- `benchmark` holds the 27 cells, `BerlinMODTopology`, which reads the topic `berlinmod` and writes one topic per cell, and the two harnesses of [benchmark.md](benchmark/docs/benchmark.md), which states how to run them and their figures.
 
 ## Build and run
 
-### MEOS native dependency
+The build needs Java 21, Maven, CMake, Python and, on Ubuntu, the [build dependencies of MEOS](https://github.com/MobilityDB/MobilityDB). The repository holds neither the JMEOS jar nor `libmeos.so`: the first step below derives both from MobilityDB master. From the root of the repository:
 
-The spatial predicates route through MEOS via the [JMEOS](https://github.com/MobilityDB/JMEOS)
-bridge, so the build needs the JMEOS jar and the native `libmeos.so`. Neither is
-committed to this repository — both are derived from source: derive `libmeos.so`
-and the catalog from MobilityDB master, build the JMEOS jar and install it as
-`org.jmeos:meos:1.0`, then build. `GENERATION.md` gives the exact commands, the same
-ones MobilitySpark and MobilityFlink use. Once the jar is installed, JMEOS resolves
-as an ordinary Maven dependency.
-
-### Build the app
-
-```
-cd kafka-streams-app
-mvn -q clean package
-java --add-opens java.base/java.lang=ALL-UNNAMED \
-     --add-opens java.base/java.util=ALL-UNNAMED \
-     --add-opens java.base/java.lang.reflect=ALL-UNNAMED \
-     -cp target/mobility-kafka-streams-1.0-SNAPSHOT.jar \
-     berlinmod.BerlinMODQ1LocalTest
+```bash
+# Derive the MEOS catalog and library from MobilityDB master, build and install the JMEOS jar,
+# then build and test the two modules
+tools/refresh-from-master.sh
+# Build and test the two modules again with that library
+mvn clean package -Dmeos.lib.dir="$PWD/.meos-chain/prefix/lib"
 ```
 
-The driver pipes a 21-event sorted-event-time corpus plus two sentinel records at `t = T0+15001` and `t = T0+20001` (to step the STREAM_TIME punctuator through the desired tick boundaries) and reads every per-Q-form output topic with the appropriate deserializer. Expected per-Q-form counts are in the PR body for the open scaffold PR.
+[GENERATION.md](GENERATION.md) states each step of the chain.
 
 ## Sibling parity work in the ecosystem
 
-- [MobilityFlink#3](https://github.com/MobilityDB/MobilityFlink/pull/3) — the same 27-cell row on Flink
-- [MobilityNebula#15](https://github.com/MobilityDB/MobilityNebula/pull/15) — 15 of 27 cells on NebulaStream (Q1, Q2, Q3, Q4, Q7-via-POI-fanout)
+- [MobilityFlink](https://github.com/MobilityDB/MobilityFlink) — the same 27 cells on Flink
 - [MobilityDB-BerlinMOD#29](https://github.com/MobilityDB/MobilityDB-BerlinMOD/pull/29) — the batch BerlinMOD-9 cross-platform timings (the snapshot form's gold-answer source)
 - [MobilityDB/.github#10](https://github.com/MobilityDB/.github/pull/10) — the ecosystem-profile description of the stream-layers tier
 
