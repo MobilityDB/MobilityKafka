@@ -149,7 +149,8 @@ public final class BerlinMODTopology {
     public static Topology buildCell(BerlinMODCorpus.Params p, String cell) { return buildInternal(p, cell); }
 
     private static BerlinMODCorpus.Params defaultParams() {
-        return new BerlinMODCorpus.Params(Q3_P_LON, Q3_P_LAT, Q3_RADIUS_METRES, Q5_D_MEET_METRES,
+        return new BerlinMODCorpus.Params(Q3_P_LON, Q3_P_LAT, Q3_RADIUS_METRES,
+                Q5_P_LON, Q5_P_LAT, Q5_D_P_METRES, Q5_D_MEET_METRES,
                 Q4_XMIN, Q4_YMIN, Q4_XMAX, Q4_YMAX, Q8_S1_LON, Q8_S1_LAT, Q8_S2_LON, Q8_S2_LAT,
                 Q7_POIS, Q2_TARGET_VEHICLE_ID, Q9_X_VEHICLE_ID, Q9_Y_VEHICLE_ID,
                 WINDOW_SIZE_MILLIS / 1000L, SNAPSHOT_TICK_MILLIS);
@@ -187,7 +188,7 @@ public final class BerlinMODTopology {
 
         if (only == null || only.equals("Q5-continuous")) {
             addStore(builder, Q5_LAST_POS_STORE, Serdes.Integer(), Serdes.String());
-            tripsK0.process(() -> new Q5ContinuousProcessor(Q5_LAST_POS_STORE, p.pLon, p.pLat, p.radiusMetres, p.dMeetMetres), Q5_LAST_POS_STORE)
+            tripsK0.process(() -> new Q5ContinuousProcessor(Q5_LAST_POS_STORE, p.meetLon, p.meetLat, p.meetRadiusMetres, p.dMeetMetres), Q5_LAST_POS_STORE)
                  .to(Q5_CONTINUOUS_OUTPUT, Produced.with(Serdes.String(), Serdes.Double()));
         }
 
@@ -240,7 +241,7 @@ public final class BerlinMODTopology {
 
         if (only == null || only.equals("Q5-windowed")) {
             addStore(builder, Q5_WIN_STORE, Serdes.Long(), Serdes.String());
-            tripsK0.process(() -> new Q5WindowedProcessor(Q5_WIN_STORE, p.pLon, p.pLat, p.radiusMetres, p.dMeetMetres, WIN_MS), Q5_WIN_STORE)
+            tripsK0.process(() -> new Q5WindowedProcessor(Q5_WIN_STORE, p.meetLon, p.meetLat, p.meetRadiusMetres, p.dMeetMetres, WIN_MS), Q5_WIN_STORE)
                  .to(Q5_WINDOWED_OUTPUT, Produced.with(Serdes.String(), Serdes.Double()));
         }
 
@@ -295,7 +296,7 @@ public final class BerlinMODTopology {
 
         if (only == null || only.equals("Q5-snapshot")) {
             addStore(builder, Q5_SNAP_STORE, Serdes.Integer(), Serdes.String());
-            tripsK0.process(() -> new Q5SnapshotProcessor(Q5_SNAP_STORE, p.pLon, p.pLat, p.radiusMetres, p.dMeetMetres, p.snapshotTickMillis), Q5_SNAP_STORE)
+            tripsK0.process(() -> new Q5SnapshotProcessor(Q5_SNAP_STORE, p.meetLon, p.meetLat, p.meetRadiusMetres, p.dMeetMetres, p.snapshotTickMillis), Q5_SNAP_STORE)
                  .to(Q5_SNAPSHOT_OUTPUT, Produced.with(Serdes.String(), Serdes.Double()));
         }
 
