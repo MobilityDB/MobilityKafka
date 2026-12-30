@@ -67,19 +67,24 @@ public final class BerlinMODCorpus {
 
     /** Query parameters derived from a corpus. */
     public static final class Params {
-        public final double pLon, pLat, radiusMetres, dMeetMetres;
+        public final double pLon, pLat, radiusMetres;
+        /** The point of Q5, how near it two vehicles are, and how near each other, to meet. */
+        public final double meetLon, meetLat, meetRadiusMetres, dMeetMetres;
         public final double xmin, ymin, xmax, ymax;
         public final double s1Lon, s1Lat, s2Lon, s2Lat;
         public final List<PointOfInterest> pois;
         public final int targetId, xId, yId;
         public final long windowSeconds, snapshotTickMillis;
 
-        Params(double pLon, double pLat, double radiusMetres, double dMeetMetres,
+        Params(double pLon, double pLat, double radiusMetres,
+               double meetLon, double meetLat, double meetRadiusMetres, double dMeetMetres,
                double xmin, double ymin, double xmax, double ymax,
                double s1Lon, double s1Lat, double s2Lon, double s2Lat,
                List<PointOfInterest> pois, int targetId, int xId, int yId,
                long windowSeconds, long snapshotTickMillis) {
-            this.pLon = pLon; this.pLat = pLat; this.radiusMetres = radiusMetres; this.dMeetMetres = dMeetMetres;
+            this.pLon = pLon; this.pLat = pLat; this.radiusMetres = radiusMetres;
+            this.meetLon = meetLon; this.meetLat = meetLat;
+            this.meetRadiusMetres = meetRadiusMetres; this.dMeetMetres = dMeetMetres;
             this.xmin = xmin; this.ymin = ymin; this.xmax = xmax; this.ymax = ymax;
             this.s1Lon = s1Lon; this.s1Lat = s1Lat; this.s2Lon = s2Lon; this.s2Lat = s2Lat;
             this.pois = pois; this.targetId = targetId; this.xId = xId; this.yId = yId;
@@ -139,7 +144,7 @@ public final class BerlinMODCorpus {
                 new PointOfInterest(1, cLon, cLat, 2_000.0),
                 new PointOfInterest(2, cLon + 0.1 * exLon, cLat + 0.1 * exLat, 1_000.0),
                 new PointOfInterest(3, cLon - 0.1 * exLon, cLat - 0.1 * exLat, 2_000.0));
-        return new Params(cLon, cLat, 5_000.0, 5_000.0,
+        return new Params(cLon, cLat, 5_000.0, cLon, cLat, 5_000.0, 5_000.0,
                 cLon - 0.25 * exLon, cLat - 0.25 * exLat, cLon + 0.25 * exLon, cLat + 0.25 * exLat,
                 minLon + 0.25 * exLon, cLat, maxLon - 0.25 * exLon, cLat,
                 pois, targetId, xId, yId, windowSeconds, tickMillis);
