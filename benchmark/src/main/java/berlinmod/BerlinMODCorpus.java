@@ -91,7 +91,6 @@ public final class BerlinMODCorpus {
      * (columns {@code tripid,vehid,day,seqno,geom,t}), reprojected 3857→4326
      * through MEOS, sorted by timestamp. {@code maxRows <= 0} loads all rows. */
     public static List<BerlinMODTrip> fromInstantsCsv(String path, int maxRows) throws Exception {
-        ensureMeos();
         List<BerlinMODTrip> events = new ArrayList<>();
         try (Stream<String> lines = Files.lines(Paths.get(path))) {
             java.util.Iterator<String> it = lines.iterator();
@@ -153,15 +152,6 @@ public final class BerlinMODCorpus {
         trip.setLon(lon);
         trip.setLat(lat);
         return trip;
-    }
-
-    private static final ThreadLocal<Boolean> MEOS_INIT = ThreadLocal.withInitial(() -> Boolean.FALSE);
-    private static void ensureMeos() {
-        if (!MEOS_INIT.get()) {
-            GeneratedFunctions.meos_initialize_error_handler((level, code, message) -> { });
-            GeneratedFunctions.meos_initialize();
-            MEOS_INIT.set(Boolean.TRUE);
-        }
     }
 
 }

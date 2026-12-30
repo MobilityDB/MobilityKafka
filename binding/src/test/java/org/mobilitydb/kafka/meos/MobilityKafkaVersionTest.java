@@ -26,8 +26,6 @@
 package org.mobilitydb.kafka.meos;
 
 import functions.GeneratedFunctions;
-import org.junit.jupiter.api.AfterAll;
-import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -36,20 +34,9 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
  * The binding answers its own version under its own name, and the MEOS it links under MEOS's
- * name; MEOS set up as #MeosFacadeSmokeTest sets it up.
+ * name.
  */
 class MobilityKafkaVersionTest {
-
-    @BeforeAll
-    static void init() {
-        GeneratedFunctions.meos_initialize_error_handler((level, code, message) -> { });
-        GeneratedFunctions.meos_initialize();
-    }
-
-    @AfterAll
-    static void finalizeMeos() {
-        GeneratedFunctions.meos_finalize();
-    }
 
     @Test
     void kafkaAnswersItsOwnVersionUnderItsOwnName() {

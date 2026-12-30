@@ -31,7 +31,9 @@
         <slf4j.version>2.0.16</slf4j.version>
         <junit.version>5.11.4</junit.version>
         <jmeos.version>1.0</jmeos.version>
-        <jnr.version>2.1.10</jnr.version>
+        <!-- The jnr-ffi JMEOS is built with: on Java 21, 2.1.10 ends the process when MEOS
+             calls the error handler of JMEOS. -->
+        <jnr.version>2.2.14</jnr.version>
         <!-- The native libmeos.so both modules load at test time, installed under /usr/local
              by the provision-meos action; the binding and the benchmark share one library. -->
         <meos.lib.dir>/usr/local/lib</meos.lib.dir>
